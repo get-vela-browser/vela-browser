@@ -1,0 +1,5 @@
+4cc55a0c188636802495b8daca4e82be17877b51ebac4f3d20728494ef600084  vela-windows-source-1.0.0.zip
+e1025ed033459b9f6a7d0978ac224fb4f1a24c8adcfab130c9f5e8bd1661cba5  vela-android-source-1.0.0.zip
+c43419dded917a9651f2bf8096692d635304cd47a87881effcf9148c764821a4  build-windows.bat
+64d0003f884c036217ac0add47f22ae30be315625e99ace9d3e48432bfab7aca  build-installers.yml
+14e52cc9c0c9cd2de4b87d6f7e109efb49c61f92445a46ddf7747d57548a0e3e  vela-mobile-suite-1.0.0.zip

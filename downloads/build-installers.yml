@@ -1,0 +1,67 @@
+name: Build Vela Installers (Windows & Android)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  windows-installer:
+    name: Windows (.exe NSIS + Portable)
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: vela-browser
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run syntax checks and tests
+        run: npm run check && npm test
+
+      - name: Build Windows installer (.exe)
+        run: npm run dist:win
+
+      - name: Upload Windows installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vela-Windows-x64-Installers
+          path: |
+            vela-browser/dist-app/*.exe
+          if-no-files-found: error
+
+  android-apk:
+    name: Android (.apk debug build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vela-mobile/android
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+
+      - name: Build Android APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vela-Android-APK
+          path: vela-mobile/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
